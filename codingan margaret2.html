@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Selamat Ulang Tahun</title>
+<style>
+    body {
+        font-family: Arial;
+        margin: 0;
+        background: #ffeaf6;
+        text-align: center;
+    }
+
+    .page {
+        display: none;
+        padding: 40px;
+    }
+
+    .active {
+        display: block;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        width: 70%;
+        margin: auto;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        animation: fade 1s ease;
+    }
+
+    button {
+        font-size: 20px;
+        padding: 12px 22px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    #btnLanjut {
+        background: #ff7ac8;
+        color: white;
+        transition: 0.3s;
+    }
+
+    #btnTidak {
+        background: #b8b8b8;
+        color: black;
+    }
+
+    /* Halaman 2 – Kue animasi */
+    .cake {
+        width: 220px;
+        margin-top: 20px;
+        animation: goyang 2s infinite;
+    }
+
+    @keyframes goyang {
+        0% { transform: translateY(0);}
+        50% { transform: translateY(-15px);}
+        100% { transform: translateY(0);}
+    }
+
+    /* Animasi muncul */
+    @keyframes fade {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<!-- ======================================= -->
+<!--                HALAMAN 1                -->
+<!-- ======================================= -->
+<div class="page active" id="page1">
+    <div class="container">
+        <h1>💌 Surat Untukmu</h1>
+        <p>
+            Hai...  
+            Hari ini adalah hari yang spesial untuk seseorang yang luar biasa.  
+            Aku sudah menyiapkan sesuatu untukmu. Siap untuk lanjut?
+        </p>
+
+        <button id="btnLanjut" onclick="go(2)">Lanjut ➜</button>
+        <button id="btnTidak" onclick="besar()">Tidak Lanjut ✖</button>
+    </div>
+</div>
+
+<!-- ======================================= -->
+<!--                HALAMAN 2                -->
+<!-- ======================================= -->
+<div class="page" id="page2">
+    <h1>🎂 Kue Ulang Tahun Untukmu 🎂</h1>
+
+    <img class="cake" src="cake.jpg">
+
+    <br><br>
+
+    <button onclick="playMusic()">Putar Lagu 🎵</button>
+    <button onclick="go(3)">Lanjut ➜</button>
+
+    <audio id="music">
+        <source src="aboutyou.mp3.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<!-- ======================================= -->
+<!--                HALAMAN 3                -->
+<!-- ======================================= -->
+<div class="page" id="page3">
+    <div class="container">
+        <h1>💖 Selamat Ulang Tahun 💖</h1>
+        <p>
+            Semoga hari ini membawa kebahagiaan yang tidak pernah habis.  
+            Semoga setiap doa baikmu terkabul dan setiap langkahmu dipenuhi keberkahan.  
+            Terima kasih sudah menjadi pribadi yang baik, kuat, dan luar biasa.  
+            Kamu layak untuk mendapatkan semua kebaikan di dunia ini.  
+            Selamat ulang tahun... 🎉🎉🎉  
+        </p>
+    </div>
+</div>
+
+
+<script>
+    /* Pindah halaman */
+    function go(page) {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.getElementById("page" + page).classList.add("active");
+    }
+
+    /* Tombol Lanjut membesar */
+    let size = 20;
+    function besar() {
+        size += 15;
+        let btn = document.getElementById("btnLanjut");
+        btn.style.fontSize = size + "px";
+        btn.style.padding = "20px 35px";
+    }
+
+    /* Putar musik */
+    function playMusic() {
+        document.getElementById("music").play();
+    }
+</script>
+
+</body>
+</html>
